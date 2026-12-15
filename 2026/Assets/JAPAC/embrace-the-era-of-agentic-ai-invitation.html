@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style type="text/css">
+
+
+p.MsoNormal {
+margin: 0!important;
+padding: 0!important;
+font-size: 0px !important;
+line-height: 0px!important;
+} 
+p.MsoNormal span {
+margin: 0!important;
+padding: 0!important;
+font-size: 0px !important;
+line-height: 0px!important;
+}
+.MsoNormal span {
+margin: 0!important;
+padding: 0!important;
+font-size: 0px !important;
+line-height: 0px!important;
+}
+
+
+
+		/* Based on The MailChimp Reset INLINE: Yes. */
+		/* Client-specific Styles */
+		#outlook a {padding:0;} /* Force Outlook to provide a "view in browser" menu link. */
+		body{width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; margin:0; padding:0;}
+		/* Prevent Webkit and Windows Mobile platforms from changing default font sizes.*/
+		.ExternalClass {width:100%;} /* Force Hotmail to display emails at full width */
+		.ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}
+		/* Forces Hotmail to display normal line spacing.  More on that: http://www.emailonacid.com/forum/viewthread/43/ */
+		#backgroundTable {margin:0; padding:0; width:100% !important; line-height: 100% !important;}
+		/* End reset */
+
+		/* Some sensible defaults for images
+		Bring inline: Yes. */
+		img {outline:none; text-decoration:none; -ms-interpolation-mode: bicubic;}
+		a img {border:none;}
+		.image_fix {display:block;}
+
+		/* Yahoo paragraph fix
+		Bring inline: Yes. */
+		p {margin: 1em 0;}
+
+		/* Hotmail header color reset
+		Bring inline: Yes. */
+		/*h1, h2, h3, h4, h5, h6 {color: black !important;}*/
+
+		/*h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {color: blue !important;}*/
+
+		h1 a:active, h2 a:active,  h3 a:active, h4 a:active, h5 a:active, h6 a:active {
+		color: purple !important; /* Preferably not the same color as the normal header link color.  There is limited support for psuedo classes in email clients, this was added just for good measure. */
+		}
+
+		h1 a:visited, h2 a:visited,  h3 a:visited, h4 a:visited, h5 a:visited, h6 a:visited {
+		color: purple !important; /* Preferably not the same color as the normal header link color. There is limited support for psuedo classes in email clients, this was added just for good measure. */
+		}
+
+		/* Outlook 07, 10 Padding issue fix
+		Bring inline: No.*/
+		/*table td {border-collapse: collapse;}*/
+
+		/* Remove spacing around Outlook 07, 10 tables
+		Bring inline: Yes */
+		/*table { border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }*/
+
+		/* Styling your links has become much simpler with the new Yahoo.  In fact, it falls in line with the main credo of styling in email and make sure to bring your styles inline.  Your link colors will be uniform across clients when brought inline.
+		Bring inline: Yes. */
+		a {color: #1155CC;}
+
+
+		/***************************************************
+		****************************************************
+		MOBILE TARGETING
+		****************************************************
+		***************************************************/
+		@media only screen and (max-device-width: 480px) {
+			/* Part one of controlling phone number linking for mobile. */
+			a[href^="tel"], a[href^="sms"] {
+						text-decoration: none;
+						color: blue; /* or whatever your want */
+						pointer-events: none;
+						cursor: default;
+					}
+
+			.mobile_link a[href^="tel"], .mobile_link a[href^="sms"] {
+						text-decoration: default;
+						color: orange !important;
+						pointer-events: auto;
+						cursor: default;
+					}
+
+		}
+
+		/* More Specific Targeting */
+
+		@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
+		/* You guessed it, ipad (tablets, smaller screens, etc) */
+			/* repeating for the ipad */
+			a[href^="tel"], a[href^="sms"] {
+						text-decoration: none;
+						color: blue; /* or whatever your want */
+						pointer-events: none;
+						cursor: default;
+					}
+
+			.mobile_link a[href^="tel"], .mobile_link a[href^="sms"] {
+						text-decoration: default;
+						color: orange !important;
+						pointer-events: auto;
+						cursor: default;
+					}
+		}
+
+		@media only screen and (-webkit-min-device-pixel-ratio: 2) {
+		/* Put your iPhone 4g styles in here */
+		}
+
+		/* Android targeting */
+		@media only screen and (-webkit-device-pixel-ratio:.75){
+		/* Put CSS for low density (ldpi) Android layouts in here */
+		}
+		@media only screen and (-webkit-device-pixel-ratio:1){
+		/* Put CSS for medium density (mdpi) Android layouts in here */
+		}
+		@media only screen and (-webkit-device-pixel-ratio:1.5){
+		/* Put CSS for high density (hdpi) Android layouts in here */
+		}
+		/* end Android targeting */
+
+		/* CTA for images in editor only */
+		.base-email-body img{
+			cursor: pointer;
+		}
+
+		.strip-on-save{
+			display: none;
+		}
+
+		.base-email-body .footer img{
+			cursor: auto;
+		}
+	</style>
+
+	<!-- Targeting Windows Mobile -->
+	<!--[if IEMobile 7]>
+	<style type="text/css">
+
+	</style>
+	<![endif]-->
+
+	<!-- ***********************************************
+	****************************************************
+	END MOBILE TARGETING
+	****************************************************
+	************************************************ -->
+
+	<!--[if gte mso 9]>
+		<style>
+		/* Target Outlook 2007 and 2010 */
+		</style>
+	<![endif]-->
+</head>
+<body class="base-email-body" data-template-type="rsvp_yes_confirmation">
+<!-- Wrapper/Container Table: Use a wrapper table to control the width and the background color consistently of your email. Use this approach instead of setting attributes on the body tag. -->
+<table width="100%" cellspacing="0" cellpadding="0" border="0"><tbody>
+	<tr>
+		<td colspan="100" valign="top" align="center">
+
+			<table style="font-family:Arial, sans-serif;padding:20px;width:640px;background-color:rgb(255,255,255);" id="backgroundTable" data-backgroundcolor="1" is-colormapped="1" width="640" cellspacing="0" cellpadding="0" border="0">
+				<tbody><tr>
+					<td valign="top" align="center">
+					<!-- Tables are the most common way to format your email consistently. Set your table widths inside cells and in most cases reset cellpadding, cellspacing, and border to zero. Use nested tables as a way to space effectively in your message. -->
+						<table valign="center" id="emailContentTable" style="margin:0px auto;padding:0px;width:600px;" data-backgroundcolor="" width="600" cellspacing="0" cellpadding="0" border="0" align="center">
+							<tbody><tr><td class="email-preview-text" style="background-color:transparent;display:none;visibility:hidden;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">從 AI 搜尋、網站營運、電商到個人體驗經營，Adobe邀請金融、高科技與製造、零售產業決策者，率先掌握 Agentic AI 帶來的變革與機會。</td></tr>
+							<tr><td style="padding:0px 25px;background-color:rgb(255,255,255);" data-backgroundcolor="1" align="center">
+								<table id="emailContentTableInner" valign="center" class="has-migrated-wrappers" style="padding:0;margin:0;background-color:transparent;width:550px;" width="550" cellspacing="0" cellpadding="0" border="0" align="center">
+									<tbody>
+<tr data-type="image" data-row-name="Image" class="scrolledTo" data-locked="1" data-locked-to="dark logo" contenteditable="false">
+	<td colspan="100" style="text-align:center;padding:25px 50px;background-color:rgb(255,255,255);" data-backgroundcolor="1">
+					<a href="https://event.adobe.com/embrace-the-era-of-agentic-ai" target="_blank" rel="noreferrer noopener">
+				<img style="display:block;max-width:550px;margin-top:0px;margin-bottom:0px;border-style:none;border-width:medium;width:100px;" alt="Adobe" width="100" align="left" src="https://d3m889aznlr23d.cloudfront.net/img/events/id/458/458550869/assets/5b0f424d1f5b1cd9f153707ee19968d6.2024-Adobe-Red.png" />
+					</a>
+</td>
+</tr><tr data-type="image" data-row-name="Image" class="scrolledTo" contenteditable="false">
+	<td colspan="100" style="text-align:center;padding:0px 0px 25px;">
+					<a href="https://event.adobe.com/embrace-the-era-of-agentic-ai" target="_blank" rel="noreferrer noopener">
+				<img style="display:block;max-width:550px;margin:0px auto;border-width:medium;border-style:none;" alt="Banner" width="550" align="center" src="http://assets.splash.email/img/events/id/459/459420927/assets/1c4a08fcc510cd67ad15eaf926b53407.EDM-banner_1200x400px_2x.png" />
+					</a>
+				
+	</td>
+</tr><tr data-type="text-row" data-row-name="Text" class="scrolledTo">
+	<td colspan="100" style="padding:0px 50px 25px;" valign="top">
+		<div style="margin:0px;border-style:none;border-width:medium;font-family:'Helvetica Neue', Arial, sans-serif;text-transform:none;font-size:24px;text-align:left;line-height:32px;color:rgb(0,0,0);font-weight:normal;letter-spacing:normal;background-color:transparent;max-width:550px;" class="editable mce-content-body" data-color="0">迎接Agentic AI 時代，重新定義品牌下一波成長關鍵。</div>
+	</td>
+</tr><tr data-type="text-row" data-row-name="Text" class="scrolledTo">
+	<td colspan="100" style="padding:0px 50px 25px;" valign="top">
+		<div style="margin:0px;border-style:none;border-width:medium;font-family:'Helvetica Neue', Arial, sans-serif;text-transform:none;font-size:20px;text-align:left;line-height:28px;color:rgb(0,0,0);font-weight:normal;letter-spacing:normal;background-color:transparent;max-width:550px;" class="editable mce-content-body" data-color="0">從 AI 搜尋、網站營運、電商到個人體驗經營，Adobe邀請金融、高科技與製造、零售產業決策者，率先掌握 Agentic AI 帶來的變革與機會。</div>
+	</td>
+</tr>
+<tr data-type="text-row" data-row-name="Text" class="scrolledTo">
+	<td colspan="100" style="padding:0px 50px 25px;" valign="top">
+		<div style="margin:0px;border-style:none;border-width:medium;font-family:'Helvetica Neue', Arial, sans-serif;text-transform:none;font-size:16px;text-align:left;line-height:26px;color:rgb(0,0,0);font-weight:normal;letter-spacing:normal;background-color:transparent;max-width:550px;" class="editable mce-content-body" data-color="0"><strong>活動詳情</strong><br /><strong>日期</strong>：7 月 31日 ( 星期五 )<br /><strong>時間</strong>：1:00pm - 5:00pm <br /><strong>地點</strong>：W Taipei, 台北市信義區忠孝東路五段 10 號 11 F</div>
+	</td>
+</tr><tr data-type="image" data-row-name="Image" contenteditable="false" class="scrolledTo">
+	<td colspan="100" style="text-align:center;padding:0px 50px 25px;">
+					<a href="https://event.adobe.com/embrace-the-era-of-agentic-ai" target="_blank" rel="noreferrer noopener">
+				<img style="display:block;max-width:550px;margin-top:0px;margin-bottom:0px;border-width:medium;border-style:none;width:160px;" width="160" align="left" alt="立即報名" src="http://assets.splash.email/img/events/id/459/459420927/assets/86d755bcfd0850af8506f8d1808802aa.CTA_2x.png" />
+					</a>
+				
+	</td>
+</tr><tr data-type="text-row" data-row-name="Text" class="scrolledTo">
+	<td colspan="100" style="padding:0px 50px 25px;" valign="top">
+		<div style="margin:0px;border-style:none;border-width:medium;font-family:'Helvetica Neue', Arial, sans-serif;text-transform:none;font-size:16px;text-align:left;line-height:26px;color:rgb(0,0,0);font-weight:normal;letter-spacing:normal;background-color:transparent;max-width:550px;" class="editable mce-content-body" data-color="0">親愛的 [first_name] 您好，<br /><br />當 AI 不再只是工具，而開始成為驅動行銷、營運與成長的核心力量，品牌競爭規則正在被全面改寫。<br /><br />面對 AI 搜尋崛起、消費旅程重組，以及個人化體驗加速進化，CMO、Marketing、Digital 與 Data 團隊領導者，正站在關鍵決策點上：<br />您的品牌，是否已準備好迎接 Agentic AI 時代？<br /><br />Adobe 誠摯邀請您參與本次專屬活動，與產業領袖及 Adobe 專家一同深入探討：<br /><ul><li>Agentic AI 最新發展與 Adobe 發展策略</li><li>AI 搜尋時代下，品牌競爭力如何重塑</li><li>Agentic AI 趨勢下的新網站營運模式</li><li>Agentic Commerce 如何驅動業績成長</li><li>Agentic AI 驅動的個人體驗經營模式</li></ul><br />這不只是一場趨勢分享，更是一場針對未來成長藍圖的關鍵對話。<br />如果您正思考如何在變局中搶得先機，這將是一次<strong>不能錯過的會面</strong>。<br /><br />立即報名，搶先佈局 Agentic AI 新時代。</div>
+	</td>
+</tr><tr data-type="image" data-row-name="Image" contenteditable="false" class="scrolledTo">
+	<td colspan="100" style="text-align:center;padding:0px 50px 25px;">
+					<a href="https://event.adobe.com/embrace-the-era-of-agentic-ai" target="_blank" rel="noreferrer noopener">
+				<img style="display:block;max-width:550px;margin-top:0px;margin-bottom:0px;border-width:medium;border-style:none;width:160px;" width="160" align="left" alt="立即報名" src="http://assets.splash.email/img/events/id/459/459420927/assets/86d755bcfd0850af8506f8d1808802aa.CTA_2x.png" />
+					</a>
+				
+	</td>
+</tr><tr data-type="image" data-row-name="Image" class="scrolledTo" data-locked="0" contenteditable="false">
+	<td colspan="100" style="text-align:center;padding:25px 50px;background-color:rgb(234,234,234);" data-backgroundcolor="10">
+					<a href="" target="_blank" rel="noreferrer noopener">
+				<img style="display:block;max-width:550px;margin-top:0px;margin-bottom:0px;border-style:none;border-width:medium;width:30px;" alt="Adobe" width="30" align="left" src="http://assets.splash.events/img/events/id/458/458551615/assets/ec85193658af3bc00a3bfe3155856cb1.2024-Adobe-Bug-Red.png" />
+					</a>
+</td>
+</tr>
+<tr data-type="custom-html" data-row-name="Custom HTML" class="scrolledTo">
+	<td colspan="100" style="padding-top:0px;background-color:rgb(234,234,234);padding-left:50px;padding-right:50px;" valign="top" data-backgroundcolor="10"><table class="editable" id="mce_4" width="100%" cellspacing="0" cellpadding="0" border="0" align="center"><tbody><tr><td><table id="mce_5" class="editable" border="0" width="100%" cellspacing="0" cellpadding="0" align="center"><tbody><tr><td style="color:#959595;font-family:'adobe-clean', 'Helvetica Neue', Helvetica, Verdana, Arial, sans-serif;font-size:11px;line-height:18px;padding-bottom:10px;">Adobe, Adobe (Stylized), Creative Cloud, the Creative Cloud logo, and Document Cloud are either registered trademarks or trademarks of Adobe in the United States and/or other countries. <br class="editable" /><br class="editable" />This is not a comprehensive list of all Adobe trademarks. For a full list, refer to the <a href="https://www.adobe.com/au/legal/permissions/trademarks.html" target="_blank" rel="noreferrer noopener"> Adobe Trademark Guidelines</a>. All other trademarks are the property of their respective owners. <br /><br />By clicking on some of the links in this email, you might be redirected to forms that will be pre-populated with your contact information. <br /><br />This is an email from Adobe Systems Software Ireland Limited, 4‑6 Riverwalk, Citywest Business Park, Dublin 24, Ireland. <br /><br />Please review the <a href="https://www.adobe.com/privacy.html" target="_blank" rel="noreferrer noopener">Adobe Privacy Policy</a>. <br /><br />If you have a privacy-related complaint, send it to: <a href="mailto:privacy@adobe.com" target="_blank" rel="noreferrer noopener">privacy@adobe.com</a>.</td></tr></tbody></table></td></tr></tbody></table></td>
+</tr><tr data-type="rsvp-confirmation-info" data-row-name="RSVP Confirmation" class="scrolledTo">
+    <td colspan="100" style="padding:0px 50px;" valign="top">
+        <div style="margin:0px;border-style:none;border-width:medium;font-family:'Helvetica Neue', Arial, sans-serif;text-transform:none;font-size:0px;text-align:left;line-height:normal;color:rgb(0,0,0);font-weight:normal;letter-spacing:normal;background-color:transparent;max-width:550px;" class="editable mce-content-body" data-color="0"><br /></div>
+    </td>
+</tr>
+</tbody></table>
+							</td></tr>
+						</tbody></table>
+					</td>
+				</tr>
+			</tbody></table>
+		</td>
+	</tr>
+</tbody></table>
+<!-- End of wrapper table -->
+<!-- replace-me -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
